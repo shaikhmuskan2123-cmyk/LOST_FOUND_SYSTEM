@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-3">Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-danger text-white p-3">Lost: {{ total_lost }}</div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-success text-white p-3">Found: {{ total_found }}</div>
+    </div>
+</div>
+
+{% if notifications %}
+<div class="alert alert-warning">
+    <h5>🔔 Notifications</h5>
+    {% for n in notifications %}
+        <p>{{ n }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<form method="GET">
+    <input class="form-control mb-3" name="search" placeholder="Search..." value="{{ search }}">
+</form>
+
+<div class="row">
+{% for item in items %}
+<div class="col-md-4">
+
+<div class="card shadow mb-3">
+<img src="/uploads/{{ item.image }}" style="height:200px; object-fit:cover;">
+
+<div class="card-body">
+
+<h5>{{ item.item }}</h5>
+
+{% if item.status == "Lost" %}
+<span class="badge bg-danger">Lost</span>
+{% else %}
+<span class="badge bg-success">Found</span>
+{% endif %}
+
+<hr>
+
+<p><strong>Owner:</strong> {{ item.user }}</p>
+
+<p>
+{% if item.gender == 'female' %}
+🙎‍♀️ Female
+{% else %}
+🙎 Male
+{% endif %}
+</p>
+
+<p>📞 {{ item.contact }}</p>
+
+<p class="text-muted small">🕒 {{ item.time }}</p>
+
+<p>{{ item.description }}</p>
+
+{% if item.status == "Lost" %}
+<a href="/found/{{ item.id }}" class="btn btn-success btn-sm w-100">
+Mark as Found
+</a>
+{% endif %}
+
+</div>
+</div>
+
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

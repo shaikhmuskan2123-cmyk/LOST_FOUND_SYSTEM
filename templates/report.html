@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="col-md-6 mx-auto">
+<h2>Report Lost Item</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input class="form-control mb-2" name="item" placeholder="Item Name" required>
+    <textarea class="form-control mb-2" name="description" placeholder="Description"></textarea>
+    <input class="form-control mb-2" name="contact" placeholder="Contact Number" required>
+    <input type="file" class="form-control mb-2" name="image" required>
+
+    <button class="btn btn-success w-100">Submit</button>
+</form>
+</div>
+
+{% endblock %}
